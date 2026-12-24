@@ -1,0 +1,8 @@
+Timestamp,DeviceName,ActionType,FolderPath,FileName,InitiatingProcessFolderPath,InitiatingProcessFileName
+2026-11-02T08:14:00Z,pc-001.example.com,AsrOfficeChildProcessAudited,C:\Program Files\Contoso\Labels\4.1.0,LabelPrint.exe,C:\Program Files\Microsoft Office\root\Office16,EXCEL.EXE
+2026-11-03T09:20:00Z,pc-002.example.com,AsrOfficeChildProcessAudited,C:\Program Files\Contoso\Labels\4.2.0,LabelPrint.exe,C:\Program Files\Microsoft Office\root\Office16,EXCEL.EXE
+2026-11-04T09:21:00Z,pc-003.example.com,AsrOfficeChildProcessBlocked,C:\Program Files\Contoso\Labels\4.2.0,LabelPrint.exe,C:\Program Files\Microsoft Office\root\Office16,WINWORD.EXE
+2026-11-04T10:02:00Z,pc-002.example.com,AsrOfficeChildProcessAudited,C:\Windows\System32,cmd.exe,C:\Program Files\Microsoft Office\root\Office16,EXCEL.EXE
+2026-11-05T07:45:00Z,pc-001.example.com,AsrUntrustedExecutableAudited,C:\Users\alex\AppData\Local\Fabrikam\Sync.exe,Sync.exe,C:\Windows,explorer.exe
+2026-11-05T07:58:00Z,pc-004.example.com,AsrUntrustedExecutableAudited,C:\Users\sam\AppData\Local\Fabrikam\Sync.exe,Sync.exe,C:\Windows,explorer.exe
+2026-11-06T12:30:00Z,pc-003.example.com,AsrLsassCredentialTheftAudited,C:\Windows\System32,lsass.exe,C:\Program Files\Northwind\Inventory,agent.exe

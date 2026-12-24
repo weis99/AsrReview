@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work or gives a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please replace real computer names, user names and paths. Do not attach .evtx files.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Command and output
+      render: powershell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AsrReview and PowerShell version
+      placeholder: AsrReview 0.1.0, PowerShell 7.7.1
+    validations:
+      required: true

@@ -1,0 +1,18 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-Windows Defender" />
+    <EventID>1122</EventID>
+    <TimeCreated SystemTime="2026-11-02T08:14:00.1234567Z" />
+    <Computer>pc-001.example.com</Computer>
+  </System>
+  <EventData>
+    <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+    <Data Name="Product Version">0.0.0.0</Data>
+    <Data Name="Unused" />
+    <Data Name="ID">D4F940AB-401B-4EFC-AADC-AD5F3C50688A</Data>
+    <Data Name="Detection Time">2026-11-02T08:14:00.000Z</Data>
+    <Data Name="User">EXAMPLE\alex</Data>
+    <Data Name="Path">C:\Program Files\Contoso &amp; Co\LabelPrint.exe</Data>
+    <Data Name="Process Name">C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE</Data>
+  </EventData>
+</Event>
