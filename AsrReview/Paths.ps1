@@ -27,6 +27,9 @@ function Get-AsrPathRisk([string]$Path) {
         $high.Add('Covers a whole drive or a top-level system folder')
     }
     if ($leaf -in $script:DualUseTools) { $high.Add("$leaf can run almost anything. Look for a fix in the app that starts it") }
+    elseif ($clean -match '^(([a-z]:|%SystemDrive%)\\Windows|%(SystemRoot|windir)%)\\(?!Temp(\\|$))') {
+        $medium.Add('In the Windows folder, so probably part of Windows. Find out what started it first')
+    }
 
     if ($clean -match '^([a-z]:|%SystemDrive%)\\(Users|ProgramData|Temp|Windows\\Temp)(\\|$)' -or
         $clean -match '^%(PUBLIC|ProgramData|ALLUSERSPROFILE)%' -or $clean -match '^%(SystemRoot|windir)%\\Temp(\\|$)') {

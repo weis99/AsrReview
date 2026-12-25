@@ -84,7 +84,7 @@ The check finds:
 
 - whole drives, system folders and other folders that are wider than they need to be
 - paths where standard users can often write
-- tools such as `powershell.exe` that can run almost anything
+- tools such as `powershell.exe` that can run almost anything, and other files in the Windows folder
 - entries Defender cannot use, for example with quotes, a wildcard as drive letter or `%APPDATA%`
 - duplicates, and entries that a broader exclusion already covers
 

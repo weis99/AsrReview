@@ -127,6 +127,8 @@ Describe 'Test-AsrExclusion' {
         @{ Path = 'C:\Program Files\Contoso\4.2.0'; Risk = 'Medium' }
         @{ Path = 'C:\Program Files\Contoso\app*.exe'; Risk = 'Medium' }
         @{ Path = '\\server\share\app.exe'; Risk = 'Medium' }
+        @{ Path = 'C:\Windows\System32\conhost.exe'; Risk = 'Medium' }
+        @{ Path = '%SystemRoot%\System32\whoami.exe'; Risk = 'Medium' }
         @{ Path = 'C:\Users\*\AppData\Local\App\app.exe'; Risk = 'Medium' }
         @{ Path = 'C:\Users\*\AppData\Local\App'; Risk = 'High' }
         @{ Path = 'C:\ProgramData\App\*.exe'; Risk = 'High' }
