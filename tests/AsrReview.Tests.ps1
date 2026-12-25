@@ -167,6 +167,15 @@ Describe 'Test-AsrExclusion' {
         $result[0].RuleName | Should -Be 'Block all Office applications from creating child processes'
         $result[1].CoveredBy | Should -BeNullOrEmpty
     }
+
+    It 'stops when Defender hides the list from a normal prompt' {
+        { 'N/A: Must be an administrator to view exclusions' | Test-AsrExclusion } | Should -Throw '*elevated*'
+    }
+
+    It 'returns nothing for an empty list' {
+        $null | Test-AsrExclusion | Should -BeNullOrEmpty
+        '' | Test-AsrExclusion | Should -BeNullOrEmpty
+    }
 }
 
 Describe 'Export-AsrReport' {

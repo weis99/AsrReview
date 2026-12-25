@@ -20,7 +20,7 @@ AsrReview works on Windows, in Windows PowerShell 5.1 and in PowerShell 7.
 
 ## Find out what to exclude
 
-Collect the Defender log from a few PCs. Run this on each one, from an elevated prompt:
+Collect the Defender log from a few PCs. Run this on each one:
 
 ```powershell
 wevtutil epl "Microsoft-Windows-Windows Defender/Operational" "C:\Temp\$env:COMPUTERNAME.evtx"
@@ -51,7 +51,7 @@ Events    : 1
 
 You get a `*` only where the events differed. LabelPrint ran from a `4.1.0` folder on one PC and a `4.2.0` folder on another, so that folder became a wildcard. If every PC had used the same version, the full path would be there.
 
-To look at the PC you are on, run `Get-AsrEvent` without a path from an elevated prompt.
+To look at the PC you are on, run `Get-AsrEvent` without a path. If Windows denies access to the log, use an elevated prompt.
 
 ### With advanced hunting
 
@@ -67,6 +67,8 @@ DeviceEvents
 Advanced hunting records each unique process once per hour, so the event counts are lower than in the local logs.
 
 ## Check the exclusions you already have
+
+Run this from an elevated prompt, because Defender hides exclusions from other users:
 
 ```powershell
 (Get-MpPreference).AttackSurfaceReductionOnlyExclusions | Test-AsrExclusion

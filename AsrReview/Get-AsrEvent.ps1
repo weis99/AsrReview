@@ -6,8 +6,7 @@ function Get-AsrEvent {
     Reads event IDs 1121 (block), 1122 (audit) and 1129 (warn, allowed by the user). Command lines and user names
     are left out on purpose. Times are UTC. The command changes nothing on the PC or in the tenant.
     .PARAMETER Path
-    One or more .evtx or .csv files. Wildcards work. Without a path, the command reads the log of this PC, which
-    needs an elevated prompt.
+    One or more .evtx or .csv files. Wildcards work. Without a path, the command reads the log of this PC.
     .EXAMPLE
     Get-AsrEvent -Path .\logs\*.evtx
     .EXAMPLE

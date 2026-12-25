@@ -10,6 +10,8 @@ function Test-AsrExclusion {
     The rule that the exclusion belongs to. Leave it out for exclusions that apply to all rules.
     .EXAMPLE
     (Get-MpPreference).AttackSurfaceReductionOnlyExclusions | Test-AsrExclusion
+
+    Needs an elevated prompt, because Defender hides exclusions from other users.
     .EXAMPLE
     Import-Csv .\exclusions.csv | Test-AsrExclusion | Where-Object Risk -eq High
     #>
@@ -17,12 +19,16 @@ function Test-AsrExclusion {
     [OutputType([pscustomobject])]
     param(
         [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName, Position = 0)]
+        [AllowNull()][AllowEmptyString()]
         [string]$Exclusion,
         [Parameter(ValueFromPipelineByPropertyName)]
         [string]$RuleId
     )
     begin { $all = [System.Collections.Generic.List[object]]::new() }
     process {
+        # Get-MpPreference returns nothing for an empty list, and this text to users without admin rights.
+        if (-not $Exclusion) { return }
+        if ($Exclusion -match '^N/A:') { throw 'Defender hides the exclusions. Run Get-MpPreference from an elevated prompt.' }
         $all.Add([pscustomobject]@{ Path = $Exclusion; RuleId = $RuleId.Trim('{', '}', ' ').ToLowerInvariant() })
     }
     end {
