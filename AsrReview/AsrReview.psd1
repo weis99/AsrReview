@@ -16,6 +16,7 @@
             Tags       = @('Defender', 'ASR', 'AttackSurfaceReduction', 'Intune', 'Security', 'Exclusions', 'Windows')
             LicenseUri = 'https://github.com/weis99/AsrReview/blob/main/LICENSE'
             ProjectUri = 'https://github.com/weis99/AsrReview'
+            ReleaseNotes = 'https://github.com/weis99/AsrReview/blob/main/CHANGELOG.md'
         }
     }
 }
