@@ -12,9 +12,14 @@ It only reads. It needs no Graph permissions, no app registration and no connect
 
 ## Install
 
+AsrReview is not in the PowerShell Gallery yet. For now, get it from GitHub:
+
 ```powershell
-Install-Module AsrReview -Scope CurrentUser
+git clone https://github.com/weis99/AsrReview.git
+Import-Module .\AsrReview\AsrReview
 ```
+
+Without git, download the ZIP from the green Code button and run `Get-ChildItem -Recurse | Unblock-File` in the unpacked folder first.
 
 AsrReview works on Windows, in Windows PowerShell 5.1 and in PowerShell 7.
 
@@ -102,6 +107,7 @@ For a spreadsheet, pipe `$candidates` or `$checks` to `Export-Csv`.
 - AsrReview cannot tell you that an old exclusion is unused. Defender records no events for excluded files. To find out, remove the exclusion for a small group of PCs in audit mode and see what comes back.
 - The "standard users can write here" warning looks at the path. It does not read the real folder permissions.
 - The Defender log overwrites its oldest events. On a busy PC, 30 days of auditing may leave you with much less than 30 days of events.
+- Reading audit events (1122) was tested on a real PC. Block and warn events, and the advanced hunting CSV, were only tested with made-up data so far.
 - The reader uses event IDs 1121, 1122 and 1129. Microsoft's overview page also names 1132 and 1134 for audit events, but its event reference does not. If you see ASR events under those IDs, please [open an issue](https://github.com/weis99/AsrReview/issues).
 
 ## What about Microsoft's own report?
