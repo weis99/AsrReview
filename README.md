@@ -113,7 +113,7 @@ Use it if you have it. The [ASR report](https://learn.microsoft.com/defender-end
 
 ## Privacy
 
-AsrReview leaves out user names and command lines, because command lines can contain passwords. Paths and computer names stay in the output. The original `.evtx` files still contain everything, so store them with care and never attach them to an issue.
+AsrReview leaves out the user field and the command lines, because command lines can contain passwords. Paths and computer names stay in the output, and a path under `C:\Users` can contain a user name. Check the report before you share it. The original `.evtx` files still contain everything, so store them with care and never attach them to an issue.
 
 ## Help out
 

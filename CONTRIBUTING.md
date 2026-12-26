@@ -29,4 +29,8 @@ CI runs the same script in Windows PowerShell 5.1 and PowerShell 7. The code has
 
 1. Set the new version in `AsrReview/AsrReview.psd1` and in `CHANGELOG.md`.
 2. Run `.\check.ps1`, commit, and tag the commit, for example `v0.1.0`.
-3. Run `Publish-Module -Path .\AsrReview -NuGetApiKey <key>`.
+3. In PowerShell 7, run the command below. It asks for the API key, so the key does not end up in your command history.
+
+```powershell
+Publish-PSResource -Path .\AsrReview -Repository PSGallery -ApiKey (Read-Host 'API key' -MaskInput)
+```
