@@ -2,9 +2,9 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.1.0
 
-First version, planned as 0.1.0.
+First version.
 
 - `Get-AsrEvent` reads ASR events from `.evtx` files, the local log or an advanced hunting CSV.
 - `Get-AsrExclusionCandidate` groups events into narrow per-rule exclusions.

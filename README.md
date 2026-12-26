@@ -12,14 +12,11 @@ It only reads. It needs no Graph permissions, no app registration and no connect
 
 ## Install
 
-AsrReview is not in the PowerShell Gallery yet. For now, get it from GitHub:
-
 ```powershell
-git clone https://github.com/weis99/AsrReview.git
-Import-Module .\AsrReview\AsrReview
+Install-Module AsrReview -Scope CurrentUser
 ```
 
-Without git, download the ZIP from the green Code button and run `Get-ChildItem -Recurse | Unblock-File` in the unpacked folder first.
+If Windows says that running scripts is disabled, run `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` first.
 
 AsrReview works on Windows, in Windows PowerShell 5.1 and in PowerShell 7.
 
